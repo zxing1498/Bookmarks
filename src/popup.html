@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能收藏夹设置</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-header">
+      <h1>智能收藏夹</h1>
+      <p>自动分类 · 收藏夹栏智能排序</p>
+    </header>
+
+    <section class="section actions">
+      <button type="button" class="action-btn primary" id="reorganizeBtn">一键整理现有收藏</button>
+      <button type="button" class="action-btn" id="sortNowBtn">立即重新排序</button>
+      <p class="action-hint" id="actionHint"></p>
+    </section>
+
+    <section class="section">
+      <h2>自动分类</h2>
+      <label class="row">
+        <span>收藏时自动分类</span>
+        <input type="checkbox" id="autoClassify" />
+      </label>
+      <label class="field">
+        <span>分类方式</span>
+        <select id="classifyMode">
+          <option value="tag">智能标签（工作 / 开发 / 学习…）</option>
+          <option value="domain">按域名</option>
+        </select>
+      </label>
+      <p class="section-desc tag-desc" id="tagDesc">
+        根据网页标题、URL、域名自动打标签，并按标签归入文件夹。标签：工作 · 开发 · 学习 · 工具 · 生活 · 其他
+      </p>
+      <label class="field">
+        <span>收藏夹栏布局</span>
+        <select id="barLayoutMode">
+          <option value="flatTop">常用平铺顶层，其余进文件夹</option>
+          <option value="allInFolders">全部按域名进文件夹</option>
+        </select>
+      </label>
+      <label class="field" id="flatTopCountField">
+        <span>顶层平铺数量</span>
+        <input type="number" id="flatTopCount" min="4" max="24" />
+      </label>
+      <p class="section-desc">近 7 天最常用的链接平铺在收藏夹栏顶层；其余按规则归入文件夹，避免「一站一夹」。</p>
+      <label class="field" id="domainOptionsField">
+        <span>同域名至少几条才单独建文件夹</span>
+        <input type="number" id="minBookmarksForFolder" min="1" max="10" />
+      </label>
+      <label class="field" id="miscFolderField">
+        <span>零散收藏合并文件夹名</span>
+        <input type="text" id="miscFolderName" maxlength="20" placeholder="其他" />
+      </label>
+      <label class="field">
+        <span>分类位置（非顶层收藏）</span>
+        <select id="classifyRoot">
+          <option value="bookmarksBar">收藏夹栏内的分类文件夹</option>
+          <option value="smartFolder">其他收藏夹 / 智能分类</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="section">
+      <h2>新标签页快捷链接排序</h2>
+      <p class="section-desc">不替换新标签页，仅重排收藏夹栏顺序。Edge 会将收藏夹栏链接显示在搜索框下方。</p>
+      <label class="row">
+        <span>自动按使用习惯排序收藏夹栏</span>
+        <input type="checkbox" id="autoSortBar" />
+      </label>
+      <label class="field">
+        <span>自动排序间隔（分钟）</span>
+        <input type="number" id="sortIntervalMinutes" min="15" max="1440" />
+      </label>
+      <label class="field">
+        <span>排序依据</span>
+        <select id="sortBy">
+          <option value="combined">综合（访问次数 + 停留时间）</option>
+          <option value="visits">仅访问次数</option>
+          <option value="dwell">仅停留时间</option>
+        </select>
+      </label>
+      <label class="row">
+        <span>追踪页面停留时间</span>
+        <input type="checkbox" id="trackDwellTime" />
+      </label>
+    </section>
+
+    <footer class="popup-footer">
+      <span class="saved" id="savedHint"></span>
+      <button type="button" id="saveBtn">保存设置</button>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

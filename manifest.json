@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "智能收藏夹",
+  "version": "1.5.0",
+  "description": "智能标签自动分类，收藏夹栏按使用习惯排序常用链接（支持 Chrome / Edge / Firefox）",
+  "permissions": ["bookmarks", "history", "storage", "tabs", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "智能收藏夹设置"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "smart-bookmarks@local.dev",
+      "strict_min_version": "128.0"
+    }
+  }
+}
